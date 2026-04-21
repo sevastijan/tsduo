@@ -15,6 +15,7 @@ Webowa aplikacja w stylu Duolingo do nauki TypeScript. Ścieżka Junior → Seni
 - UI po polsku, przykłady kodu po angielsku.
 - Bundle initial < 250 KB (Monaco lazy-loadowane w ćwiczeniach code-challenge).
 - Brak PII, brak tracking trackerów zewnętrznych.
+- **Mobile first** — pełna obsługa iOS Safari i Chrome Android od 360px szerokości. Instalowalne jako PWA.
 
 ## Stack
 
@@ -25,6 +26,8 @@ Webowa aplikacja w stylu Duolingo do nauki TypeScript. Ścieżka Junior → Seni
 | State | Zustand + `persist` middleware (localStorage) |
 | Code editor | Monaco Editor (lazy) |
 | In-browser tsc | `@typescript/vfs` + `@typescript/ata` (w Web Workerze) |
+| Drag and drop | `@dnd-kit/core` (touch + pointer events, mobile friendly) |
+| PWA | `next-pwa` lub ręczny `manifest.webmanifest` + service worker |
 | Deploy | Vercel |
 | Package manager | pnpm |
 | Testing | Vitest (unit), Playwright (e2e, opcjonalnie) |
@@ -224,6 +227,65 @@ L60 🏆 Boss Senior: type-safe Redux-like store
   - Type Challenge solver
 - **Mistake review (SRS)**: Błędne ćwiczenia trafiają do kolejki review. Interwały: 1d, 3d, 7d, 30d. Ekran `/review` pokazuje "N ćwiczeń na dziś".
 
+## Mobile / Responsive
+
+Aplikacja jest **mobile first**. Każdy ekran projektowany najpierw na 360×640 (iPhone SE / typowy Android), potem skalowany na tablet i desktop.
+
+### Layout
+
+- Breakpointy Tailwind: default (mobile) → `sm` (640) → `md` (768) → `lg` (1024).
+- Touch targets ≥ 44×44 px (Apple HIG).
+- Safe area dla iPhone notch/home indicator: `env(safe-area-inset-*)` w `app/layout.tsx`.
+- Viewport: `width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no` (tylko w lesson view, żeby iOS nie zoomował na inputach).
+- Bottom nav bar na mobile zamiast top nav (mapa / review / profil), desktop ma top nav.
+
+### Mapa kursu na mobile
+
+- Vertical scroll, jedna kolumna lekcji (kółka zigzag jak w Duo).
+- Sticky header z sekcją i progresem.
+- Swipe-down to refresh → pokazuje stats (XP today, streak).
+
+### Ekran lekcji na mobile
+
+- Pełny viewport (`h-[100dvh]` — uwzględnia mobile URL bar collapse).
+- Header: progress bar + hearts + close (X) — kompaktowo.
+- Body: jeden exercise na raz, padding bezpieczny dla kciuka.
+- Footer: duży CTA ("Sprawdź" / "Dalej") — sticky bottom, nad safe area.
+- Animacje (Framer Motion) respektują `prefers-reduced-motion`.
+
+### Monaco na mobile
+
+Największe wyzwanie. Strategia:
+
+- Na viewport `< sm` CodeChallenge/TypeChallenge renderuje **compact mode**:
+  - Minimap: off
+  - Line numbers: off
+  - Word wrap: on
+  - Font: 14px (nie 12, żeby się czytało na 5")
+  - Height: `50vh`, rozszerzalny do `90vh` przyciskiem „Pełny ekran"
+- Fullscreen edit mode: modal bottom-sheet, Monaco w `100dvh`, powrót krzyżykiem.
+- Wirtualna klawiatura nie ukrywa edytora — używamy `VisualViewport API` żeby scrollować edytor nad klawiaturę.
+- Dodatkowy **toolbar** nad klawiaturą z częstymi znakami TS: `< > { } | & : ; ( ) [ ]` + „Tab" → żeby nie trzeba było przełączać klawiatur.
+
+### Drag and drop (Reorder, MatchPairs)
+
+- `@dnd-kit/core` z `TouchSensor` + `PointerSensor` — obsługuje touch events natywnie.
+- Długie przytrzymanie (250ms) aktywuje drag → zapobiega przypadkowym chwytom przy scrollu.
+- Wizualny feedback: item się unosi (shadow), miejsce docelowe podświetlone.
+
+### PWA
+
+- `manifest.webmanifest`: name, short_name „tsduo", ikony 192/512, theme color, `display: standalone`, `start_url: /`.
+- Service worker (`next-pwa` lub własny): cache-first dla statycznych assetów, network-first dla lekcji (żeby łatwo wypchać update contentu).
+- Offline fallback: appka działa bez sieci (poza pierwszym fetchem libek TS dla Monaco — cache'owane po pierwszym użyciu).
+- „Add to home screen" prompt po 3 ukończonych lekcjach (nie na wejściu — irytujące).
+
+### Testowanie mobile
+
+- Chrome DevTools device mode: iPhone SE, iPhone 15 Pro, Pixel 7, iPad.
+- Realne urządzenie przed merge: iPhone + Android (jeśli dostępne).
+- Playwright (opcjonalnie) z mobile viewport dla smoke testów.
+
 ## Decyzje techniczne — uzasadnienia
 
 ### Monaco + `@typescript/vfs` w Web Workerze
@@ -287,6 +349,8 @@ Zakres:
 2. **Czas tworzenia contentu** → curriculum jest danymi, nie kodem. Mogę dosypywać bez dotykania silnika.
 3. **Worker + Next.js** → App Router wymaga `new Worker(new URL('...', import.meta.url))` z `type: 'module'`. Trzeba zweryfikować w dev i prod.
 4. **Type Challenge grading** — porównanie typów w runtime wymaga `Equal<A,B>` pattern + tsc assertion. Może dać false positives jeśli source ma `any`. Mityguję przez `noImplicitAny: true` w vfs configu.
+5. **Monaco na mobile** — największe UX ryzyko. Mitigation: compact mode + fullscreen sheet + toolbar ze znakami TS. Jeśli okaże się nieużywalne na iPhone SE, fallback do textarea z podświetleniem składni (Prism) i walidacją w workerze — dostępne po pierwszym smoke teście.
+6. **iOS Safari quirks** — `100vh` nie = widoczny viewport, keyboard pushes content. Używamy `100dvh` i `VisualViewport API`. Testować wcześnie.
 
 ## Out of scope (MVP)
 
@@ -294,6 +358,6 @@ Zakres:
 - Cross-device sync
 - Leaderboard globalny
 - Sub/IAP
-- Mobile app native
+- **Natywna mobile app** (iOS/Android). Appka jest PWA — instalowalna z Safari/Chrome, ale nie idzie do App Store.
 - i18n (tylko PL na start)
 - Dark mode (może w Fazie 2)
