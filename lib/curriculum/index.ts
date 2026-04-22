@@ -9,8 +9,14 @@ import { L07 } from "./junior/L07";
 import { L08 } from "./junior/L08";
 import { L09 } from "./junior/L09";
 import { L10 } from "./junior/L10";
+import { L11 } from "./junior/L11";
+import { L12 } from "./junior/L12";
+import { L13 } from "./junior/L13";
+import { L14 } from "./junior/L14";
 
-const juniorLessons: Lesson[] = [L01, L02, L03, L04, L05, L06, L07, L08, L09, L10];
+const juniorLessons: Lesson[] = [
+  L01, L02, L03, L04, L05, L06, L07, L08, L09, L10, L11, L12, L13, L14,
+];
 
 export const SECTIONS: Section[] = [
   { level: "junior", title: "Junior", lessons: juniorLessons },
