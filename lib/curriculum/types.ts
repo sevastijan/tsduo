@@ -6,7 +6,10 @@ export type ExerciseKind =
   | "reorder"
   | "fix-error"
   | "code-challenge"
-  | "type-challenge";
+  | "type-challenge"
+  | "sql-query"
+  | "python-code"
+  | "python-output";
 
 interface ExerciseBase {
   id: string;
@@ -62,6 +65,27 @@ export interface TypeChallengeExercise extends ExerciseBase {
   testCode: string; // Equal<Expected, Actual> assertions
 }
 
+export interface SqlQueryExercise extends ExerciseBase {
+  kind: "sql-query";
+  schema: string;
+  starterQuery?: string;
+  expected: Array<Array<string | number | null>>;
+  expectedColumns: string[];
+  orderMatters?: boolean;
+}
+
+export interface PythonCodeExercise extends ExerciseBase {
+  kind: "python-code";
+  starterCode: string;
+  testCode: string;
+}
+
+export interface PythonOutputExercise extends ExerciseBase {
+  kind: "python-output";
+  code: string;
+  expectedOutput: string;
+}
+
 export type Exercise =
   | MultipleChoiceExercise
   | FillBlankExercise
@@ -70,12 +94,28 @@ export type Exercise =
   | ReorderExercise
   | FixErrorExercise
   | CodeChallengeExercise
-  | TypeChallengeExercise;
+  | TypeChallengeExercise
+  | SqlQueryExercise
+  | PythonCodeExercise
+  | PythonOutputExercise;
 
 export type LessonLevel = "junior" | "mid" | "senior";
 
+export type TrackId = "typescript" | "sql" | "python" | "dsa";
+
+export interface TrackMeta {
+  id: TrackId;
+  title: string;
+  shortTitle: string;
+  description: string;
+  color: string;
+  interpreter: "tsc" | "sqljs" | "pyodide";
+  icon: string;
+}
+
 export interface Lesson {
-  id: string; // np. "junior-L01"
+  id: string; // np. "ts-junior-L01"
+  track: TrackId;
   level: LessonLevel;
   order: number;
   title: string;
@@ -86,8 +126,3 @@ export interface Lesson {
   isBoss?: boolean;
 }
 
-export interface Section {
-  level: LessonLevel;
-  title: string;
-  lessons: Lesson[];
-}
