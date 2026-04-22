@@ -37,7 +37,7 @@ export function LessonNode({ lesson, status, offset }: Props) {
         content
       ) : (
         // eslint-disable-next-line @typescript-eslint/no-explicit-any
-        <Link href={(lesson.isBoss ? `/boss/${lesson.id}` : `/lesson/${lesson.id}`) as any}>{content}</Link>
+        <Link href={(lesson.isBoss ? `/t/${lesson.track}/boss/${lesson.id}` : `/t/${lesson.track}/lesson/${lesson.id}`) as any}>{content}</Link>
       )}
       <span className="text-xs text-slate-400 text-center max-w-[100px]">{lesson.title}</span>
     </div>
