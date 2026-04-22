@@ -14,8 +14,8 @@ export interface Achievement {
   check: (s: ProgressSnapshot) => boolean;
 }
 
-function juniorIds(): string[] {
-  return Array.from({ length: 15 }, (_, i) => `junior-L${String(i + 1).padStart(2, "0")}`);
+function juniorIds(prefix: string): string[] {
+  return Array.from({ length: 15 }, (_, i) => `${prefix}-junior-L${String(i + 1).padStart(2, "0")}`);
 }
 
 export const ACHIEVEMENTS: Achievement[] = [
@@ -50,10 +50,28 @@ export const ACHIEVEMENTS: Achievement[] = [
     check: (s) => s.currentStreak >= 30,
   },
   {
-    id: "junior-complete",
+    id: "ts-junior-complete",
     title: "Junior Complete",
-    description: "Ukończ wszystkie lekcje Junior",
-    check: (s) => juniorIds().every((id) => s.lessonsCompleted.has(id)),
+    description: "Ukończ wszystkie lekcje Junior TypeScript",
+    check: (s) => juniorIds("ts").every((id) => s.lessonsCompleted.has(id)),
+  },
+  {
+    id: "sql-junior-complete",
+    title: "SQL Junior Complete",
+    description: "Ukończ wszystkie lekcje Junior SQL",
+    check: (s) => juniorIds("sql").every((id) => s.lessonsCompleted.has(id)),
+  },
+  {
+    id: "python-junior-complete",
+    title: "Python Junior Complete",
+    description: "Ukończ wszystkie lekcje Junior Python",
+    check: (s) => juniorIds("python").every((id) => s.lessonsCompleted.has(id)),
+  },
+  {
+    id: "dsa-junior-complete",
+    title: "DSA Junior Complete",
+    description: "Ukończ wszystkie lekcje Junior DSA",
+    check: (s) => juniorIds("dsa").every((id) => s.lessonsCompleted.has(id)),
   },
   {
     id: "perfect-boss",

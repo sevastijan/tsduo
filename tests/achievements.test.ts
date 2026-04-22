@@ -24,27 +24,30 @@ describe("checkAchievements", () => {
     expect(r).not.toContain("xp-100");
   });
 
-  it("unlocks 'Junior Complete' when all 15 junior lessons done", () => {
+  it("unlocks 'ts-junior-complete' when all 15 ts junior lessons done", () => {
     const ids = new Set(
-      Array.from({ length: 15 }, (_, i) => `junior-L${String(i + 1).padStart(2, "0")}`),
+      Array.from({ length: 15 }, (_, i) => `ts-junior-L${String(i + 1).padStart(2, "0")}`),
     );
     const r = checkAchievements(snap({ lessonsCompleted: ids }));
-    expect(r).toContain("junior-complete");
+    expect(r).toContain("ts-junior-complete");
   });
 
-  it("does NOT unlock 'Junior Complete' if 14 done", () => {
+  it("does NOT unlock 'ts-junior-complete' if 14 done", () => {
     const ids = new Set(
-      Array.from({ length: 14 }, (_, i) => `junior-L${String(i + 1).padStart(2, "0")}`),
+      Array.from({ length: 14 }, (_, i) => `ts-junior-L${String(i + 1).padStart(2, "0")}`),
     );
     const r = checkAchievements(snap({ lessonsCompleted: ids }));
-    expect(r).not.toContain("junior-complete");
+    expect(r).not.toContain("ts-junior-complete");
   });
 
   it("has definitions for all achievements", () => {
     const ids = ACHIEVEMENTS.map((a) => a.id);
     expect(ids).toContain("xp-100");
     expect(ids).toContain("xp-1000");
-    expect(ids).toContain("junior-complete");
+    expect(ids).toContain("ts-junior-complete");
+    expect(ids).toContain("sql-junior-complete");
+    expect(ids).toContain("python-junior-complete");
+    expect(ids).toContain("dsa-junior-complete");
     expect(ids).toContain("streak-7");
     expect(ids).toContain("streak-30");
     expect(ids).toContain("perfect-boss");

@@ -71,6 +71,34 @@ export const useProgress = create<ProgressState>()(
       markTypeChallengeSolved: () =>
         set((s) => ({ typeChallengesSolved: s.typeChallengesSolved + 1 })),
     }),
-    { name: "tsduo-progress", version: 1 },
+    {
+      name: "tsduo-progress",
+      version: 2,
+      migrate: (persisted, version) => {
+        if (!persisted || typeof persisted !== "object") return persisted;
+        const state = persisted as Record<string, unknown>;
+
+        if (version < 2) {
+          // Prefix old pre-v2 lesson IDs with "ts-"
+          if (Array.isArray(state.lessonsCompleted)) {
+            state.lessonsCompleted = (state.lessonsCompleted as string[]).map((id) =>
+              /^junior-L\d+$/.test(id) ? `ts-${id}` : id,
+            );
+          }
+          if (Array.isArray(state.perfectBosses)) {
+            state.perfectBosses = (state.perfectBosses as string[]).map((id) =>
+              /^junior-L\d+$/.test(id) ? `ts-${id}` : id,
+            );
+          }
+          if (Array.isArray(state.unlockedAchievements)) {
+            state.unlockedAchievements = (state.unlockedAchievements as string[]).map((id) =>
+              id === "junior-complete" ? "ts-junior-complete" : id,
+            );
+          }
+        }
+
+        return state;
+      },
+    },
   ),
 );
