@@ -1,0 +1,153 @@
+"use client";
+
+import { useState } from "react";
+import type { Exercise } from "@/lib/curriculum/types";
+import { grade, type Answer } from "@/lib/exercises/grade";
+import { MultipleChoice } from "@/components/exercises/MultipleChoice";
+import { FillBlank } from "@/components/exercises/FillBlank";
+import { TypeOutput } from "@/components/exercises/TypeOutput";
+import { MatchPairs } from "@/components/exercises/MatchPairs";
+import { Reorder } from "@/components/exercises/Reorder";
+import { LessonFooter } from "./LessonFooter";
+
+interface Props {
+  exercise: Exercise;
+  onResult: (correct: boolean) => void;
+  onContinue: () => void;
+}
+
+type Draft =
+  | { kind: "multiple-choice"; index: number | null }
+  | { kind: "fill-blank"; value: string }
+  | { kind: "type-output"; value: string }
+  | { kind: "match-pairs"; pairs: Array<{ left: string; right: string }> }
+  | { kind: "reorder"; items: string[] }
+  | { kind: "fix-error"; compiled: boolean; checked: boolean }
+  | { kind: "code-challenge"; compiled: boolean; testsPassed: boolean; checked: boolean }
+  | { kind: "type-challenge"; compiled: boolean; checked: boolean };
+
+function emptyDraft(ex: Exercise): Draft {
+  switch (ex.kind) {
+    case "multiple-choice":
+      return { kind: "multiple-choice", index: null };
+    case "fill-blank":
+      return { kind: "fill-blank", value: "" };
+    case "type-output":
+      return { kind: "type-output", value: "" };
+    case "match-pairs":
+      return { kind: "match-pairs", pairs: [] };
+    case "reorder":
+      return { kind: "reorder", items: [] };
+    case "fix-error":
+      return { kind: "fix-error", compiled: false, checked: false };
+    case "code-challenge":
+      return { kind: "code-challenge", compiled: false, testsPassed: false, checked: false };
+    case "type-challenge":
+      return { kind: "type-challenge", compiled: false, checked: false };
+  }
+}
+
+function isComplete(ex: Exercise, draft: Draft): boolean {
+  if (ex.kind !== draft.kind) return false;
+  if (draft.kind === "multiple-choice") return draft.index !== null;
+  if (draft.kind === "fill-blank") return draft.value.trim().length > 0;
+  if (draft.kind === "type-output") return draft.value.trim().length > 0;
+  if (draft.kind === "match-pairs") {
+    if (ex.kind !== "match-pairs") return false;
+    return draft.pairs.length === ex.pairs.length;
+  }
+  if (draft.kind === "reorder") return draft.items.length > 0;
+  if (draft.kind === "fix-error") return draft.checked;
+  if (draft.kind === "code-challenge") return draft.checked;
+  if (draft.kind === "type-challenge") return draft.checked;
+  return false;
+}
+
+function draftToAnswer(draft: Draft): Answer | null {
+  if (draft.kind === "multiple-choice")
+    return draft.index === null ? null : { kind: "multiple-choice", index: draft.index };
+  if (draft.kind === "fill-blank") return { kind: "fill-blank", value: draft.value };
+  if (draft.kind === "type-output") return { kind: "type-output", value: draft.value };
+  if (draft.kind === "match-pairs") return { kind: "match-pairs", pairs: draft.pairs };
+  if (draft.kind === "reorder") return { kind: "reorder", items: draft.items };
+  if (draft.kind === "fix-error") return { kind: "fix-error", compiled: draft.compiled };
+  if (draft.kind === "code-challenge")
+    return { kind: "code-challenge", compiled: draft.compiled, testsPassed: draft.testsPassed };
+  if (draft.kind === "type-challenge")
+    return { kind: "type-challenge", compiled: draft.compiled };
+  return null;
+}
+
+export function ExerciseHost({ exercise, onResult, onContinue }: Props) {
+  const [draft, setDraft] = useState<Draft>(() => emptyDraft(exercise));
+  const [state, setState] = useState<"idle" | "correct" | "incorrect">("idle");
+
+  const check = () => {
+    const answer = draftToAnswer(draft);
+    if (!answer) return;
+    const result = grade(exercise, answer);
+    setState(result.correct ? "correct" : "incorrect");
+    onResult(result.correct);
+  };
+
+  return (
+    <div className="flex-1 flex flex-col">
+      <div className="flex-1 p-6 overflow-y-auto">
+        {exercise.kind === "multiple-choice" && (
+          <MultipleChoice
+            exercise={exercise}
+            value={draft.kind === "multiple-choice" ? draft.index : null}
+            disabled={state !== "idle"}
+            onChange={(i) => setDraft({ kind: "multiple-choice", index: i })}
+          />
+        )}
+        {exercise.kind === "fill-blank" && (
+          <FillBlank
+            exercise={exercise}
+            value={draft.kind === "fill-blank" ? draft.value : ""}
+            disabled={state !== "idle"}
+            onChange={(v) => setDraft({ kind: "fill-blank", value: v })}
+          />
+        )}
+        {exercise.kind === "type-output" && (
+          <TypeOutput
+            exercise={exercise}
+            value={draft.kind === "type-output" ? draft.value : ""}
+            disabled={state !== "idle"}
+            onChange={(v) => setDraft({ kind: "type-output", value: v })}
+          />
+        )}
+        {exercise.kind === "match-pairs" && (
+          <MatchPairs
+            exercise={exercise}
+            disabled={state !== "idle"}
+            onChange={(pairs) => setDraft({ kind: "match-pairs", pairs })}
+          />
+        )}
+        {exercise.kind === "reorder" && (
+          <Reorder
+            exercise={exercise}
+            disabled={state !== "idle"}
+            onChange={(items) => setDraft({ kind: "reorder", items })}
+          />
+        )}
+        {(exercise.kind === "fix-error" ||
+          exercise.kind === "code-challenge" ||
+          exercise.kind === "type-challenge") && (
+          <div className="p-4 border border-amber-500/40 rounded bg-amber-500/10 text-sm text-amber-200">
+            Ćwiczenia z edytorem Monaco zostaną dodane w Zadaniu 22.
+          </div>
+        )}
+        {state === "incorrect" && exercise.explanation && (
+          <p className="mt-4 text-sm text-slate-400 italic">{exercise.explanation}</p>
+        )}
+      </div>
+      <LessonFooter
+        state={state}
+        disabled={state === "idle" ? !isComplete(exercise, draft) : false}
+        onCheck={check}
+        onContinue={onContinue}
+      />
+    </div>
+  );
+}
