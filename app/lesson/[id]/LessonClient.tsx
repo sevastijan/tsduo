@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import type { Lesson } from "@/lib/curriculum/types";
-import { getNextLesson } from "@/lib/curriculum";
+import { getNextLessonInTrack } from "@/lib/curriculum";
 import { calcLessonXp } from "@/lib/xp";
 import { useProgress } from "@/lib/store/progress";
 import { useSession } from "@/lib/store/session";
@@ -98,12 +98,12 @@ export function LessonClient({ lesson }: { lesson: Lesson }) {
   }
 
   if (phase === "complete") {
-    const next = getNextLesson(lesson.id);
+    const next = getNextLessonInTrack(lesson.id);
     const nextHref = next
       ? next.isBoss
-        ? `/boss/${next.id}`
-        : `/lesson/${next.id}`
-      : "/";
+        ? `/t/${next.track}/boss/${next.id}`
+        : `/t/${next.track}/lesson/${next.id}`
+      : `/t/${lesson.track}`;
     return <LessonComplete xpGained={xpGained} newAchievements={achievements} nextHref={nextHref} />;
   }
 
