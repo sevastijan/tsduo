@@ -33,7 +33,8 @@ export default function ReviewPage() {
       {lessonWithDue.map(({ lesson, dueCount }) => (
         <Link
           key={lesson.id}
-          href={`/lesson/${lesson.id}` as any}
+          // eslint-disable-next-line @typescript-eslint/no-explicit-any
+          href={(lesson.isBoss ? `/t/${lesson.track}/boss/${lesson.id}` : `/t/${lesson.track}/lesson/${lesson.id}`) as any}
           className="block p-4 bg-[var(--color-surface)] rounded-lg border border-slate-700"
         >
           <div className="font-semibold">{lesson.title}</div>
