@@ -1,14 +1,15 @@
 import type { Lesson } from "@/lib/curriculum/types";
 
 export const L10: Lesson = {
-  id: "junior-L10",
+  id: "ts-junior-L10",
+  track: "typescript",
   level: "junior",
   order: 10,
   title: "Funkcje: parametry i return",
   theory: `Typujesz parametry i (opcjonalnie) zwracany typ. Jeśli pominiesz return type, TS go wywiedzie — ale dobra praktyka to adnotować return w publicznym API, żeby zmiana ciała funkcji nie zmieniła kontraktu przez przypadek.`,
   exercises: [
     {
-      id: "L10-E1",
+      id: "ts-L10-E1",
       kind: "fill-blank",
       prompt:
         "Dodaj typ zwracany do tej funkcji (dodaje dwie liczby, więc zwraca liczbę).",
@@ -16,7 +17,7 @@ export const L10: Lesson = {
       answer: "number",
     },
     {
-      id: "L10-E2",
+      id: "ts-L10-E2",
       kind: "multiple-choice",
       prompt: "Jaki typ ma zmienna `f`?",
       code: "const f = (x: number) => x * 2",
@@ -29,7 +30,7 @@ export const L10: Lesson = {
       answerIndex: 1,
     },
     {
-      id: "L10-E3",
+      id: "ts-L10-E3",
       kind: "multiple-choice",
       prompt: "Główna praktyczna różnica między arrow function a `function` w TypeScript?",
       options: [
@@ -41,7 +42,7 @@ export const L10: Lesson = {
       answerIndex: 1,
     },
     {
-      id: "L10-E4",
+      id: "ts-L10-E4",
       kind: "reorder",
       prompt:
         "Ułóż linijki tak, żeby powstała poprawna funkcja `greet(name)` zwracająca stringa.",
@@ -54,7 +55,7 @@ export const L10: Lesson = {
       ],
     },
     {
-      id: "L10-E5",
+      id: "ts-L10-E5",
       kind: "fill-blank",
       prompt:
         "Callback nie zwracający żadnej wartości — jaki typ powinien być w miejscu `___`?",

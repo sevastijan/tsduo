@@ -1,7 +1,8 @@
 import type { Lesson } from "@/lib/curriculum/types";
 
 export const L09: Lesson = {
-  id: "junior-L09",
+  id: "ts-junior-L09",
+  track: "typescript",
   level: "junior",
   order: 9,
   title: "any, unknown, never, void",
@@ -10,7 +11,7 @@ export const L09: Lesson = {
     "Callback typu `() => void` może zwracać cokolwiek — TS ignoruje return type przy kompatybilności callbacków (to *bivariance hack*).",
   exercises: [
     {
-      id: "L09-E1",
+      id: "ts-L09-E1",
       kind: "match-pairs",
       prompt: "Dopasuj typ do sensu",
       pairs: [
@@ -21,14 +22,14 @@ export const L09: Lesson = {
       ],
     },
     {
-      id: "L09-E2",
+      id: "ts-L09-E2",
       kind: "multiple-choice",
       prompt: "Funkcja co zawsze rzuca ma typ zwracany...",
       options: ["void", "any", "never", "undefined"],
       answerIndex: 2,
     },
     {
-      id: "L09-E3",
+      id: "ts-L09-E3",
       kind: "multiple-choice",
       prompt: "Kiedy używać `unknown` zamiast `any`?",
       options: [
@@ -40,7 +41,7 @@ export const L09: Lesson = {
       answerIndex: 1,
     },
     {
-      id: "L09-E4",
+      id: "ts-L09-E4",
       kind: "fill-blank",
       prompt: "Funkcja która nic nie zwraca: `function log(msg: string): ___`",
       template: "function log(msg: string): ___",

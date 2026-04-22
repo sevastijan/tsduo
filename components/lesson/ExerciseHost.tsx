@@ -48,6 +48,8 @@ function emptyDraft(ex: Exercise): Draft {
       return { kind: "code-challenge", compiled: false, testsPassed: false, checked: false };
     case "type-challenge":
       return { kind: "type-challenge", compiled: false, checked: false };
+    default:
+      return { kind: "fix-error", compiled: false, checked: false };
   }
 }
 

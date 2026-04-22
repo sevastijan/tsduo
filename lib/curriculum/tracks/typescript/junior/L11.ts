@@ -1,14 +1,15 @@
 import type { Lesson } from "@/lib/curriculum/types";
 
 export const L11: Lesson = {
-  id: "junior-L11",
+  id: "ts-junior-L11",
+  track: "typescript",
   level: "junior",
   order: 11,
   title: "Optional, default, rest params",
   theory: `Parametry funkcji:\n- \`a?: T\` — opcjonalny (może być pominięty; wtedy jest \`undefined\`)\n- \`a: T = default\` — domyślna wartość gdy pominięty\n- \`...args: T[]\` — rest (zbiera wszystkie kolejne argumenty w tablicę)\n\nOpcjonalne i rest muszą być na końcu listy parametrów. *Overload* to kilka sygnatur nad jedną implementacją — przydatne gdy funkcja ma różne kształty input→output.`,
   exercises: [
     {
-      id: "L11-E1",
+      id: "ts-L11-E1",
       kind: "fill-blank",
       prompt:
         "Parametr `b` ma być opcjonalny. Wpisz w puste pole znak, który uczyni go opcjonalnym.",
@@ -16,7 +17,7 @@ export const L11: Lesson = {
       answer: "?",
     },
     {
-      id: "L11-E2",
+      id: "ts-L11-E2",
       kind: "fill-blank",
       prompt:
         "Parametr `a` ma mieć wartość domyślną 0. Wpisz w puste pole operator przypisania domyślnej wartości.",
@@ -24,7 +25,7 @@ export const L11: Lesson = {
       answer: "=",
     },
     {
-      id: "L11-E3",
+      id: "ts-L11-E3",
       kind: "fill-blank",
       prompt:
         "Funkcja ma przyjmować dowolną liczbę argumentów typu number. Wpisz w puste pole trzy znaki tworzące rest parameter.",
@@ -32,7 +33,7 @@ export const L11: Lesson = {
       answer: "...",
     },
     {
-      id: "L11-E4",
+      id: "ts-L11-E4",
       kind: "multiple-choice",
       prompt:
         "Masz funkcję `function f(a: number, b?: string, c: boolean)`. Czy to się skompiluje?",
@@ -45,7 +46,7 @@ export const L11: Lesson = {
       answerIndex: 1,
     },
     {
-      id: "L11-E5",
+      id: "ts-L11-E5",
       kind: "multiple-choice",
       prompt: "Do czego służy function overload w TypeScript?",
       options: [

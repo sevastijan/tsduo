@@ -1,7 +1,8 @@
 import type { Lesson } from "@/lib/curriculum/types";
 
 export const L03: Lesson = {
-  id: "junior-L03",
+  id: "ts-junior-L03",
+  track: "typescript",
   level: "junior",
   order: 3,
   title: "Adnotacje i inferencja",
@@ -10,7 +11,7 @@ export const L03: Lesson = {
     "`const x = 'a'` ma typ `'a'`, ale `let x = 'a'` ma typ `string`. Jeśli chcesz literalny typ przy `let`, użyj `as const` lub adnotacji.",
   exercises: [
     {
-      id: "L03-E1",
+      id: "ts-L03-E1",
       kind: "multiple-choice",
       prompt: "Jaki typ wywiedzie TypeScript dla tej deklaracji?",
       code: "const greeting = 'hi'",
@@ -18,7 +19,7 @@ export const L03: Lesson = {
       answerIndex: 1,
     },
     {
-      id: "L03-E2",
+      id: "ts-L03-E2",
       kind: "multiple-choice",
       prompt: "A jaki typ dla tej (zwróć uwagę: `let`, nie `const`)?",
       code: "let n = 42",
@@ -26,7 +27,7 @@ export const L03: Lesson = {
       answerIndex: 1,
     },
     {
-      id: "L03-E3",
+      id: "ts-L03-E3",
       kind: "multiple-choice",
       prompt: "Jaki typ zostanie wywiedziony dla `x`?",
       code: "const x = [1, 2, 3]",
@@ -34,7 +35,7 @@ export const L03: Lesson = {
       answerIndex: 0,
     },
     {
-      id: "L03-E4",
+      id: "ts-L03-E4",
       kind: "fill-blank",
       prompt:
         "Uzupełnij brakujący fragment tak, żeby typ tablicy został literalnie zachowany jako `readonly [1, 2, 3]`. Wpisz dwa słowa kluczowe.",
@@ -42,7 +43,7 @@ export const L03: Lesson = {
       answer: "as const",
     },
     {
-      id: "L03-E5",
+      id: "ts-L03-E5",
       kind: "multiple-choice",
       prompt: "Kiedy warto dodać adnotację typu ręcznie, zamiast polegać na inferencji?",
       options: [
