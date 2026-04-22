@@ -3,7 +3,8 @@
 import { useEffect, useState } from "react";
 import { useProgress } from "@/lib/store/progress";
 import { ACHIEVEMENTS } from "@/lib/achievements";
-import { getAllLessons } from "@/lib/curriculum";
+import { getAllLessons, getLessonsForTrack } from "@/lib/curriculum";
+import { TRACKS } from "@/lib/curriculum/tracks";
 
 export default function ProfilePage() {
   const [mounted, setMounted] = useState(false);
@@ -15,15 +16,42 @@ export default function ProfilePage() {
   useEffect(() => setMounted(true), []);
   if (!mounted) return <main className="p-6 text-slate-400">Ładowanie…</main>;
 
-  const totalLessons = getAllLessons().length;
+  // Keep getAllLessons in scope for future use; suppress unused warning
+  void getAllLessons;
+
+  const trackStats = TRACKS.map((t) => {
+    const lessons = getLessonsForTrack(t.id);
+    const done = lessons.filter((l) => completed.includes(l.id)).length;
+    return { meta: t, done, total: lessons.length };
+  });
 
   return (
     <main className="p-6 space-y-6 pb-24">
       <h1 className="text-3xl font-bold">Profil</h1>
-      <section className="grid grid-cols-3 gap-3">
+      <section className="grid grid-cols-2 gap-3">
         <Stat label="XP" value={xp} />
         <Stat label="Streak" value={streak} />
-        <Stat label="Lekcje" value={`${completed.length}/${totalLessons}`} />
+      </section>
+      <section className="space-y-2">
+        <h2 className="text-xl font-semibold">Postęp po ścieżkach</h2>
+        {trackStats.map(({ meta, done, total }) => (
+          <div
+            key={meta.id}
+            className="flex items-center gap-3 p-3 bg-[var(--color-surface)] rounded-lg border border-slate-700"
+          >
+            <div className="text-2xl">{meta.icon}</div>
+            <div className="flex-1">
+              <div className="text-sm font-semibold">{meta.title}</div>
+              <div className="mt-1 h-1 bg-slate-700 rounded-full overflow-hidden">
+                <div
+                  className="h-full"
+                  style={{ width: `${total === 0 ? 0 : (done / total) * 100}%`, backgroundColor: meta.color }}
+                />
+              </div>
+            </div>
+            <div className="text-sm text-slate-400">{done}/{total}</div>
+          </div>
+        ))}
       </section>
       <section>
         <h2 className="text-xl font-semibold mb-3">Osiągnięcia</h2>
