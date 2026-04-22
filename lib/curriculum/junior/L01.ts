@@ -35,7 +35,8 @@ export const L01: Lesson = {
     {
       id: "L01-E3",
       kind: "fill-blank",
-      prompt: "Nazwa pliku z konfiguracją kompilatora TS to ___",
+      prompt:
+        "Wpisz nazwę pliku, w którym trzymasz konfigurację kompilatora TypeScript (pełna nazwa z rozszerzeniem).",
       template: "___",
       answer: "tsconfig.json",
     },
