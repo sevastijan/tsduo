@@ -21,3 +21,13 @@ body {
   padding-top: env(safe-area-inset-top);
   padding-bottom: env(safe-area-inset-bottom);
 }
+
+/* iOS Safari: input font-size < 16px powoduje auto-zoom przy focusie. */
+input, textarea, select {
+  font-size: max(16px, 1rem);
+}
+
+/* Bufor pod ostatnie pole w scrollu — żeby klawiatura nie przykrywała. */
+input, textarea {
+  scroll-margin-block-end: 40vh;
+}
