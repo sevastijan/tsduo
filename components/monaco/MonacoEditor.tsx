@@ -15,9 +15,10 @@ interface Props {
   onChange: (v: string) => void;
   height?: string;
   readOnly?: boolean | undefined;
+  language?: string;
 }
 
-export function MonacoEditor({ value, onChange, height = "50vh", readOnly = false }: Props) {
+export function MonacoEditor({ value, onChange, height = "50vh", readOnly = false, language = "typescript" }: Props) {
   const editorRef = useRef<Parameters<OnMount>[0] | null>(null);
   const [fullscreen, setFullscreen] = useState(false);
 
@@ -37,7 +38,7 @@ export function MonacoEditor({ value, onChange, height = "50vh", readOnly = fals
   const editor = (
     <Editor
       value={value}
-      language="typescript"
+      language={language}
       theme="vs-dark"
       onChange={(v) => onChange(v ?? "")}
       onMount={onMount}
