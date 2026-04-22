@@ -8,6 +8,9 @@ import { FillBlank } from "@/components/exercises/FillBlank";
 import { TypeOutput } from "@/components/exercises/TypeOutput";
 import { MatchPairs } from "@/components/exercises/MatchPairs";
 import { Reorder } from "@/components/exercises/Reorder";
+import { FixError } from "@/components/exercises/FixError";
+import { CodeChallenge } from "@/components/exercises/CodeChallenge";
+import { TypeChallenge } from "@/components/exercises/TypeChallenge";
 import { LessonFooter } from "./LessonFooter";
 
 interface Props {
@@ -131,12 +134,32 @@ export function ExerciseHost({ exercise, onResult, onContinue }: Props) {
             onChange={(items) => setDraft({ kind: "reorder", items })}
           />
         )}
-        {(exercise.kind === "fix-error" ||
-          exercise.kind === "code-challenge" ||
-          exercise.kind === "type-challenge") && (
-          <div className="p-4 border border-amber-500/40 rounded bg-amber-500/10 text-sm text-amber-200">
-            Ćwiczenia z edytorem Monaco zostaną dodane w Zadaniu 22.
-          </div>
+        {exercise.kind === "fix-error" && (
+          <FixError
+            exercise={exercise}
+            disabled={state !== "idle"}
+            onResult={(compiled) =>
+              setDraft({ kind: "fix-error", compiled, checked: true })
+            }
+          />
+        )}
+        {exercise.kind === "code-challenge" && (
+          <CodeChallenge
+            exercise={exercise}
+            disabled={state !== "idle"}
+            onResult={(compiled, testsPassed) =>
+              setDraft({ kind: "code-challenge", compiled, testsPassed, checked: true })
+            }
+          />
+        )}
+        {exercise.kind === "type-challenge" && (
+          <TypeChallenge
+            exercise={exercise}
+            disabled={state !== "idle"}
+            onResult={(compiled) =>
+              setDraft({ kind: "type-challenge", compiled, checked: true })
+            }
+          />
         )}
         {state === "incorrect" && exercise.explanation && (
           <p className="mt-4 text-sm text-slate-400 italic">{exercise.explanation}</p>
