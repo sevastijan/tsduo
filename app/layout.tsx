@@ -1,6 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { TopNav } from "@/components/nav/TopNav";
-import { BottomNav } from "@/components/nav/BottomNav";
+import { NavShell } from "@/components/nav/NavShell";
 import { ServiceWorkerRegister } from "@/components/ServiceWorkerRegister";
 import "./globals.css";
 
@@ -22,9 +21,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="pl">
       <body className="min-h-[100dvh] flex flex-col">
         <ServiceWorkerRegister />
-        <TopNav />
-        <div className="flex-1 pb-20 sm:pb-0">{children}</div>
-        <BottomNav />
+        <NavShell>{children}</NavShell>
       </body>
     </html>
   );

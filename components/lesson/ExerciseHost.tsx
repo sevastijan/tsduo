@@ -12,6 +12,7 @@ import { FixError } from "@/components/exercises/FixError";
 import { CodeChallenge } from "@/components/exercises/CodeChallenge";
 import { TypeChallenge } from "@/components/exercises/TypeChallenge";
 import { LessonFooter } from "./LessonFooter";
+import { AnswerReveal } from "./AnswerReveal";
 
 interface Props {
   exercise: Exercise;
@@ -161,6 +162,7 @@ export function ExerciseHost({ exercise, onResult, onContinue }: Props) {
             }
           />
         )}
+        {state === "incorrect" && <AnswerReveal exercise={exercise} />}
         {state === "incorrect" && exercise.explanation && (
           <p className="mt-4 text-sm text-slate-400 italic">{exercise.explanation}</p>
         )}
