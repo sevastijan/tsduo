@@ -11,6 +11,9 @@ import { Reorder } from "@/components/exercises/Reorder";
 import { FixError } from "@/components/exercises/FixError";
 import { CodeChallenge } from "@/components/exercises/CodeChallenge";
 import { TypeChallenge } from "@/components/exercises/TypeChallenge";
+import { SqlQuery } from "@/components/exercises/SqlQuery";
+import { PythonCode } from "@/components/exercises/PythonCode";
+import { PythonOutput } from "@/components/exercises/PythonOutput";
 import { LessonFooter } from "./LessonFooter";
 import { AnswerReveal } from "./AnswerReveal";
 
@@ -28,7 +31,10 @@ type Draft =
   | { kind: "reorder"; items: string[] }
   | { kind: "fix-error"; compiled: boolean; checked: boolean }
   | { kind: "code-challenge"; compiled: boolean; testsPassed: boolean; checked: boolean }
-  | { kind: "type-challenge"; compiled: boolean; checked: boolean };
+  | { kind: "type-challenge"; compiled: boolean; checked: boolean }
+  | { kind: "sql-query"; checked: boolean; correct: boolean }
+  | { kind: "python-code"; checked: boolean; passed: boolean }
+  | { kind: "python-output"; value: string };
 
 function emptyDraft(ex: Exercise): Draft {
   switch (ex.kind) {
@@ -48,8 +54,12 @@ function emptyDraft(ex: Exercise): Draft {
       return { kind: "code-challenge", compiled: false, testsPassed: false, checked: false };
     case "type-challenge":
       return { kind: "type-challenge", compiled: false, checked: false };
-    default:
-      return { kind: "fix-error", compiled: false, checked: false };
+    case "sql-query":
+      return { kind: "sql-query", checked: false, correct: false };
+    case "python-code":
+      return { kind: "python-code", checked: false, passed: false };
+    case "python-output":
+      return { kind: "python-output", value: "" };
   }
 }
 
@@ -66,6 +76,9 @@ function isComplete(ex: Exercise, draft: Draft): boolean {
   if (draft.kind === "fix-error") return draft.checked;
   if (draft.kind === "code-challenge") return draft.checked;
   if (draft.kind === "type-challenge") return draft.checked;
+  if (draft.kind === "sql-query") return draft.checked;
+  if (draft.kind === "python-code") return draft.checked;
+  if (draft.kind === "python-output") return draft.value.trim().length > 0;
   return false;
 }
 
@@ -81,6 +94,12 @@ function draftToAnswer(draft: Draft): Answer | null {
     return { kind: "code-challenge", compiled: draft.compiled, testsPassed: draft.testsPassed };
   if (draft.kind === "type-challenge")
     return { kind: "type-challenge", compiled: draft.compiled };
+  if (draft.kind === "sql-query")
+    return { kind: "sql-query", correct: draft.correct };
+  if (draft.kind === "python-code")
+    return { kind: "python-code", passed: draft.passed };
+  if (draft.kind === "python-output")
+    return { kind: "python-output", value: draft.value };
   return null;
 }
 
@@ -162,6 +181,32 @@ export function ExerciseHost({ exercise, onResult, onContinue }: Props) {
             onResult={(compiled) =>
               setDraft({ kind: "type-challenge", compiled, checked: true })
             }
+          />
+        )}
+        {exercise.kind === "sql-query" && (
+          <SqlQuery
+            exercise={exercise}
+            disabled={state !== "idle"}
+            onResult={(correct) =>
+              setDraft({ kind: "sql-query", checked: true, correct })
+            }
+          />
+        )}
+        {exercise.kind === "python-code" && (
+          <PythonCode
+            exercise={exercise}
+            disabled={state !== "idle"}
+            onResult={(passed) =>
+              setDraft({ kind: "python-code", checked: true, passed })
+            }
+          />
+        )}
+        {exercise.kind === "python-output" && (
+          <PythonOutput
+            exercise={exercise}
+            value={draft.kind === "python-output" ? draft.value : ""}
+            disabled={state !== "idle"}
+            onChange={(v) => setDraft({ kind: "python-output", value: v })}
           />
         )}
         {state === "incorrect" && <AnswerReveal exercise={exercise} />}

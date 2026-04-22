@@ -70,5 +70,50 @@ function renderAnswer(exercise: Exercise) {
           edytora i spróbuj ponownie w Review.
         </span>
       );
+    case "sql-query":
+      return (
+        <div className="space-y-2">
+          <span className="text-slate-300">
+            Zapytanie powinno zwrócić następujący wynik:
+          </span>
+          <div className="overflow-x-auto rounded border border-slate-700 text-xs">
+            <table className="min-w-full font-mono">
+              <thead className="bg-slate-800">
+                <tr>
+                  {exercise.expectedColumns.map((c) => (
+                    <th key={c} className="px-2 py-1 text-left text-[var(--color-accent)]">
+                      {c}
+                    </th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {exercise.expected.map((r, i) => (
+                  <tr key={i} className="odd:bg-slate-900 even:bg-slate-900/50">
+                    {r.map((v, j) => (
+                      <td key={j} className="px-2 py-1 text-slate-200">
+                        {v === null ? <span className="text-slate-500 italic">NULL</span> : String(v)}
+                      </td>
+                    ))}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      );
+    case "python-code":
+      return (
+        <span className="text-slate-300">
+          Testy sprawdzają asercje w ukrytym kodzie. Twoja implementacja musi przejść cały testCode bez rzucenia wyjątku. Spróbuj ponownie w Review.
+        </span>
+      );
+    case "python-output":
+      return (
+        <div>
+          <span className="text-slate-400">Oczekiwany output: </span>
+          <pre className="mt-1 rounded bg-slate-800 px-2 py-1 font-mono text-xs whitespace-pre-wrap">{exercise.expectedOutput}</pre>
+        </div>
+      );
   }
 }
