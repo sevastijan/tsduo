@@ -8,7 +8,10 @@ export type Answer =
   | { kind: "reorder"; items: string[] }
   | { kind: "fix-error"; compiled: boolean }
   | { kind: "code-challenge"; compiled: boolean; testsPassed: boolean }
-  | { kind: "type-challenge"; compiled: boolean };
+  | { kind: "type-challenge"; compiled: boolean }
+  | { kind: "sql-query"; correct: boolean }
+  | { kind: "python-code"; passed: boolean }
+  | { kind: "python-output"; value: string };
 
 export interface GradeResult {
   correct: boolean;
@@ -67,5 +70,24 @@ export function grade(exercise: Exercise, answer: Answer): GradeResult {
     case "type-challenge":
       if (answer.kind !== "type-challenge") return { correct: false };
       return { correct: answer.compiled };
+
+    case "sql-query":
+      if (answer.kind !== "sql-query") return { correct: false };
+      return { correct: answer.correct };
+
+    case "python-code":
+      if (answer.kind !== "python-code") return { correct: false };
+      return { correct: answer.passed };
+
+    case "python-output": {
+      if (answer.kind !== "python-output") return { correct: false };
+      const normalize = (s: string) =>
+        s
+          .split("\n")
+          .map((l) => l.replace(/\s+$/, ""))
+          .join("\n")
+          .replace(/^\s+|\s+$/g, "");
+      return { correct: normalize(answer.value) === normalize(exercise.expectedOutput) };
+    }
   }
 }
