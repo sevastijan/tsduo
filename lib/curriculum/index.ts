@@ -29,6 +29,21 @@ import { L12 as SQL_L12 } from "./tracks/sql/junior/L12";
 import { L13 as SQL_L13 } from "./tracks/sql/junior/L13";
 import { L14 as SQL_L14 } from "./tracks/sql/junior/L14";
 import { L15 as SQL_L15 } from "./tracks/sql/junior/L15";
+import { L01 as PY_L01 } from "./tracks/python/junior/L01";
+import { L02 as PY_L02 } from "./tracks/python/junior/L02";
+import { L03 as PY_L03 } from "./tracks/python/junior/L03";
+import { L04 as PY_L04 } from "./tracks/python/junior/L04";
+import { L05 as PY_L05 } from "./tracks/python/junior/L05";
+import { L06 as PY_L06 } from "./tracks/python/junior/L06";
+import { L07 as PY_L07 } from "./tracks/python/junior/L07";
+import { L08 as PY_L08 } from "./tracks/python/junior/L08";
+import { L09 as PY_L09 } from "./tracks/python/junior/L09";
+import { L10 as PY_L10 } from "./tracks/python/junior/L10";
+import { L11 as PY_L11 } from "./tracks/python/junior/L11";
+import { L12 as PY_L12 } from "./tracks/python/junior/L12";
+import { L13 as PY_L13 } from "./tracks/python/junior/L13";
+import { L14 as PY_L14 } from "./tracks/python/junior/L14";
+import { L15 as PY_L15 } from "./tracks/python/junior/L15";
 
 export interface Section {
   track: TrackId;
@@ -48,7 +63,11 @@ const SQL_JUNIOR: Lesson[] = [
   SQL_L06, SQL_L07, SQL_L08, SQL_L09, SQL_L10,
   SQL_L11, SQL_L12, SQL_L13, SQL_L14, SQL_L15,
 ];
-const PY_JUNIOR: Lesson[] = [];
+const PY_JUNIOR: Lesson[] = [
+  PY_L01, PY_L02, PY_L03, PY_L04, PY_L05,
+  PY_L06, PY_L07, PY_L08, PY_L09, PY_L10,
+  PY_L11, PY_L12, PY_L13, PY_L14, PY_L15,
+];
 const DSA_JUNIOR: Lesson[] = [];
 
 export const SECTIONS_BY_TRACK: Record<TrackId, Section[]> = {
