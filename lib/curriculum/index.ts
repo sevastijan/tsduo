@@ -44,6 +44,21 @@ import { L12 as PY_L12 } from "./tracks/python/junior/L12";
 import { L13 as PY_L13 } from "./tracks/python/junior/L13";
 import { L14 as PY_L14 } from "./tracks/python/junior/L14";
 import { L15 as PY_L15 } from "./tracks/python/junior/L15";
+import { L01 as DSA_L01 } from "./tracks/dsa/junior/L01";
+import { L02 as DSA_L02 } from "./tracks/dsa/junior/L02";
+import { L03 as DSA_L03 } from "./tracks/dsa/junior/L03";
+import { L04 as DSA_L04 } from "./tracks/dsa/junior/L04";
+import { L05 as DSA_L05 } from "./tracks/dsa/junior/L05";
+import { L06 as DSA_L06 } from "./tracks/dsa/junior/L06";
+import { L07 as DSA_L07 } from "./tracks/dsa/junior/L07";
+import { L08 as DSA_L08 } from "./tracks/dsa/junior/L08";
+import { L09 as DSA_L09 } from "./tracks/dsa/junior/L09";
+import { L10 as DSA_L10 } from "./tracks/dsa/junior/L10";
+import { L11 as DSA_L11 } from "./tracks/dsa/junior/L11";
+import { L12 as DSA_L12 } from "./tracks/dsa/junior/L12";
+import { L13 as DSA_L13 } from "./tracks/dsa/junior/L13";
+import { L14 as DSA_L14 } from "./tracks/dsa/junior/L14";
+import { L15 as DSA_L15 } from "./tracks/dsa/junior/L15";
 
 export interface Section {
   track: TrackId;
@@ -68,7 +83,11 @@ const PY_JUNIOR: Lesson[] = [
   PY_L06, PY_L07, PY_L08, PY_L09, PY_L10,
   PY_L11, PY_L12, PY_L13, PY_L14, PY_L15,
 ];
-const DSA_JUNIOR: Lesson[] = [];
+const DSA_JUNIOR: Lesson[] = [
+  DSA_L01, DSA_L02, DSA_L03, DSA_L04, DSA_L05,
+  DSA_L06, DSA_L07, DSA_L08, DSA_L09, DSA_L10,
+  DSA_L11, DSA_L12, DSA_L13, DSA_L14, DSA_L15,
+];
 
 export const SECTIONS_BY_TRACK: Record<TrackId, Section[]> = {
   typescript: [{ track: "typescript", level: "junior", title: "Junior", lessons: TS_JUNIOR }],
