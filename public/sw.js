@@ -1,4 +1,4 @@
-const CACHE = "tsduo-v1";
+const CACHE = "tsduo-v2";
 const OFFLINE_URLS = ["/"];
 
 self.addEventListener("install", (e) => {
