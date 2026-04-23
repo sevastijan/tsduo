@@ -15,6 +15,8 @@ interface ExerciseBase {
   id: string;
   prompt: string;
   explanation?: string;
+  docsLink?: string;
+  docsLabel?: string;
 }
 
 export interface MultipleChoiceExercise extends ExerciseBase {

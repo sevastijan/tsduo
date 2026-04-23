@@ -128,6 +128,7 @@ export function LessonClient({ lesson }: { lesson: Lesson }) {
       <ExerciseHost
         key={current.id}
         exercise={current}
+        lesson={lesson}
         onResult={onResult}
         onContinue={onContinue}
       />

@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import type { Exercise } from "@/lib/curriculum/types";
+import type { Exercise, Lesson } from "@/lib/curriculum/types";
 import { grade, type Answer } from "@/lib/exercises/grade";
 import { MultipleChoice } from "@/components/exercises/MultipleChoice";
 import { FillBlank } from "@/components/exercises/FillBlank";
@@ -16,9 +16,11 @@ import { PythonCode } from "@/components/exercises/PythonCode";
 import { PythonOutput } from "@/components/exercises/PythonOutput";
 import { LessonFooter } from "./LessonFooter";
 import { AnswerReveal } from "./AnswerReveal";
+import { ExerciseToolbar } from "./ExerciseToolbar";
 
 interface Props {
   exercise: Exercise;
+  lesson: Lesson;
   onResult: (correct: boolean) => void;
   onContinue: () => void;
 }
@@ -103,7 +105,7 @@ function draftToAnswer(draft: Draft): Answer | null {
   return null;
 }
 
-export function ExerciseHost({ exercise, onResult, onContinue }: Props) {
+export function ExerciseHost({ exercise, lesson, onResult, onContinue }: Props) {
   const [draft, setDraft] = useState<Draft>(() => emptyDraft(exercise));
   const [state, setState] = useState<"idle" | "correct" | "incorrect">("idle");
 
@@ -117,7 +119,8 @@ export function ExerciseHost({ exercise, onResult, onContinue }: Props) {
 
   return (
     <div className="flex-1 flex flex-col">
-      <div className="flex-1 p-6 overflow-y-auto">
+      <div className="flex-1 p-6 overflow-y-auto space-y-4">
+        <ExerciseToolbar exercise={exercise} lesson={lesson} />
         {exercise.kind === "multiple-choice" && (
           <MultipleChoice
             exercise={exercise}
